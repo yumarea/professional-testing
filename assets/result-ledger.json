@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "SAMPLE",
+  "sessions": [
+    {
+      "sessionId": "session-sample-001",
+      "scope": "SAMPLE",
+      "baselineVersion": "1.0",
+      "manifestSha256": "<sha256-of-canonical-manifest>",
+      "packetDigest": "<sha256-of-execution-packet>",
+      "operator": "qa-runner",
+      "method": "api-automation",
+      "startedAt": "2026-01-01T00:00:00Z",
+      "finishedAt": "2026-01-01T00:00:05Z",
+      "recordedAt": "2026-01-01T00:00:06Z",
+      "results": [
+        {
+          "id": "SAMPLE-TC-001",
+          "status": "PASS",
+          "classification": "automated",
+          "actual": "GET /health returned 200 OK.",
+          "durationSeconds": 0.42,
+          "evidence": [
+            {
+              "path": "reports/testing/evidence/SAMPLE/tc-001.log",
+              "sha256": "<sha256-of-evidence-file>",
+              "bytes": 128
+            }
+          ]
+        }
+      ],
+      "sessionDigest": "<sha256-of-session-without-sessionDigest-and-recordedAt>"
+    }
+  ]
+}

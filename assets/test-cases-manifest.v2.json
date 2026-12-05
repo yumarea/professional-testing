@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 2,
+  "scope": "SAMPLE",
+  "baselineVersion": "1.0",
+  "locale": "en",
+  "repositories": ["."],
+  "evidenceDir": "reports/testing/evidence/SAMPLE",
+  "shared": {
+    "actors": {
+      "standard-user": {
+        "role": "authenticated-member",
+        "goal": "complete primary workflow",
+        "authority": "self-owned-resource",
+        "familiarity": "first-time",
+        "platform": "web",
+        "accessibility": "keyboard-navigation"
+      }
+    },
+    "environments": {
+      "local-ci": {
+        "platform": "linux",
+        "entry": "http://127.0.0.1:3000",
+        "requirements": ["seed-db", "test-server"]
+      }
+    },
+    "data": {
+      "valid-account": {
+        "description": "Seeded non-privileged account fixture",
+        "secretEnv": ["TEST_USER_TOKEN"]
+      }
+    }
+  },
+  "coverageDimensions": {
+    "smoke": { "status": "COVERED", "caseIds": ["SAMPLE-TC-001"], "rationale": "Primary happy path covered." },
+    "functional": { "status": "COVERED", "caseIds": ["SAMPLE-TC-001"], "rationale": "Core behavior verified." },
+    "boundary": { "status": "GAP", "caseIds": [], "rationale": "Boundary cases pending." },
+    "extreme": { "status": "GAP", "caseIds": [], "rationale": "Extreme inputs pending." },
+    "negative_input": { "status": "GAP", "caseIds": [], "rationale": "Invalid input rejection pending." },
+    "state_transition": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "Stateless check." },
+    "authorization_isolation": { "status": "GAP", "caseIds": [], "rationale": "Cross-actor denial pending." },
+    "contract": { "status": "GAP", "caseIds": [], "rationale": "Schema contract check pending." },
+    "persistence": { "status": "GAP", "caseIds": [], "rationale": "Storage durability check pending." },
+    "concurrency_idempotency": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "Single-request read." },
+    "resilience_recovery": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "No external dependency." },
+    "compatibility": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "Single runtime target." },
+    "performance_capacity": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "Outside functional scope." },
+    "accessibility_usability": { "status": "GAP", "caseIds": [], "rationale": "Keyboard and focus audit pending." },
+    "deployment_rollback": { "status": "NOT_APPLICABLE", "caseIds": [], "rationale": "No migration in scope." }
+  },
+  "cases": [
+    {
+      "id": "SAMPLE-TC-001",
+      "title": "Verify primary smoke request succeeds",
+      "priority": "P0",
+      "layer": "api",
+      "tags": ["smoke", "happy-path"],
+      "sourceIds": ["REQ-001"],
+      "ctx": {
+        "actor": "standard-user",
+        "environment": "local-ci",
+        "data": ["valid-account"]
+      },
+      "pre": ["Local service is running with seeded fixture"],
+      "steps": [
+        {
+          "do": "request",
+          "target": "GET /health",
+          "see": ["HTTP 200 status"]
+        }
+      ],
+      "final": ["Service remains healthy without side effects"],
+      "evidence": ["reports/testing/evidence/SAMPLE/tc-001.log"],
+      "cleanup": ["None required"],
+      "automation": {
+        "kind": "agent",
+        "runPolicy": "auto",
+        "driver": "api"
+      }
+    }
+  ]
+}

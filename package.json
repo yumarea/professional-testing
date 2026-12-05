@@ -1,0 +1,40 @@
+{
+  "name": "professional-testing",
+  "version": "0.1.0",
+  "description": "An Agent Skill for evidence-bound test planning, minimal AI execution packets, and idempotent result ledgers.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yumarea/professional-testing.git"
+  },
+  "homepage": "https://github.com/yumarea/professional-testing#readme",
+  "bugs": {
+    "url": "https://github.com/yumarea/professional-testing/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "testing",
+    "qa",
+    "evidence-ledger",
+    "codex",
+    "claude-code",
+    "cursor"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "SKILL.md",
+    "assets/execution-packet.json",
+    "assets/result-ledger.json",
+    "assets/test-cases-manifest.v2.json",
+    "references/aicg.md",
+    "references/workflow.md"
+  ]
+}
