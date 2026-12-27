@@ -1,7 +1,7 @@
 {
   "name": "professional-testing",
-  "version": "0.1.0",
-  "description": "An Agent Skill for evidence-bound test planning, minimal AI execution packets, and idempotent result ledgers.",
+  "version": "0.1.1",
+  "description": "An Agent Skill for planning test cases, linking each result to evidence and reporting automated checks, simulations and real-user tests separately.",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -19,7 +19,14 @@
     "evidence-ledger",
     "codex",
     "claude-code",
-    "cursor"
+    "cursor",
+    "aicg",
+    "test-planning",
+    "test-cases",
+    "test-reporting",
+    "acceptance-testing",
+    "api-testing",
+    "browser-testing"
   ],
   "engines": {
     "node": ">=22"
